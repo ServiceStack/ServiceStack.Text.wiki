@@ -1,1 +1,1 @@
-Release Notes holder
+Release Notes stub holder
