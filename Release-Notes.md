@@ -1,3 +1,8 @@
+## version 3.9.14
+* CsvConfig.ItemSeperatorString - _Enables configuration of the separator between items in a csv file (ie | or ; rather than ,)_
+* CsvConfig.ItemDelimiterString - _Enables configuration of the delimiter for an item that needs to be escaped in a csv file (ie | rather than ")_
+* CsvConfig.RowSeparatorString - _Enables configuration of the delimiter for a row of items in a csv file (ie | \r\n)_
+
 ## version 3.9.11
 * JsConfig.TryToParsePrimitiveTypeValues - _Enables deserialization into object to attempt to figure out the type of the object (ie bool, int, date, etc) rather than always using a string._
 
