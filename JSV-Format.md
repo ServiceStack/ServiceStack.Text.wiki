@@ -35,3 +35,35 @@ A value with a double-quote is escaped with another double quote e.g:
 `new MyClass { Size = "2\" x 1\"" }` is serialized as:
 
 	{Size:"2"" x 1"""}
+
+## JSV Serialiers
+
+### C#/.NET JSV Serializer
+
+The JSV Format is available in ServiceStack.Text .NET's `TypeSerializer`, e.g:
+
+```csharp
+var jsv = TypeSerializer.SerializeToString(model);
+var dto = TypeSerializer.DeserializeFromString<Poco>(jsv);
+```
+
+Or via the ToJsv/FromJsv extension methods, e.g:
+
+```csharp
+var jsv = model.ToJsv();
+var dto = jsv.FromJsv<Poco>();
+```
+
+### [JavaScript JSV Client](https://github.com/ServiceStack/ServiceStack/blob/master/lib/js/JSV.js)
+
+A JavaScript JSV parser is also available from [JSV.js](https://github.com/ServiceStack/ServiceStack/blob/master/lib/js/JSV.js):
+
+```javascript
+var jsv = JSV.stringify(model);
+var dto = JSV.parse(jsv);
+```
+
+## Resources
+
+ - [.NET’s new fast, compact Web Service endpoint: The JSV Format](https://github.com/ServiceStackV3/mythz_blog/blob/master/pages/176.md)
+ - [Versatility of JSV – Late-bound objects](https://github.com/ServiceStackV3/mythz_blog/blob/master/pages/314.md)
