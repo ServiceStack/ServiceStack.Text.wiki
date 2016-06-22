@@ -54,7 +54,7 @@ var jsv = model.ToJsv();
 var dto = jsv.FromJsv<Poco>();
 ```
 
-#### JsvServiceClient
+#### .NET JsvServiceClient
 
 Thanks to the performance benefits of JSV's CSV-style escaping, the `JsvServiceClient` is our fastest text-based serializer for .NET:
 
