@@ -54,13 +54,32 @@ var jsv = model.ToJsv();
 var dto = jsv.FromJsv<Poco>();
 ```
 
-### [JavaScript JSV Client](https://github.com/ServiceStack/ServiceStack/blob/master/lib/js/JSV.js)
+#### JsvServiceClient
+
+Thanks to the performance benefits of JSV's CSV-style escaping, the `JsvServiceClient` is our fastest text-based serializer for .NET:
+
+```csharp
+var client = new JsvServiceClient(baseUrl);
+var response = client.Get(new Hello { Name = "World" });
+```
+
+### [JavaScript JSV Serialier](https://github.com/ServiceStack/ServiceStack/blob/master/lib/js/JSV.js)
 
 A JavaScript JSV parser is also available from [JSV.js](https://github.com/ServiceStack/ServiceStack/blob/master/lib/js/JSV.js):
 
 ```javascript
 var jsv = JSV.stringify(model);
 var dto = JSV.parse(jsv);
+```
+
+#### JavaScript JsvServiceClient
+
+[JSV.js](https://github.com/ServiceStack/ServiceStack/blob/ddff928fe711ce8e8e1d0e31cba0916437694937/lib/js/JSV.js#L464) also includes the `JsvServiceClient` for consuming JSV Services:
+
+```javascript
+var client = new JsvServiceClient(baseUrl);
+client.getFromService("Hello", { name: "World" }, function(r) {
+});
 ```
 
 ## Resources
